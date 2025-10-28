@@ -54,23 +54,13 @@ function SaveSegmentPage() {
       schemas: selectedSchemas.map(v => MASTER_OPTIONS.find(o => o.value === v)),
     };
 
-    fetch('https://webhook.site/15946aa1-463a-4b8f-89d6-cbf3e5d69261', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-      .then(r => {
-        if (r.ok) {
-          alert('Segment saved and sent to server!');
-        } else {
-          alert('Failed to send segment.');
-        }
-        closeModal();
-      })
-      .catch(() => {
-        alert('Network error sending segment.');
-        closeModal();
-      });
+    // Example: send to API
+    // fetch('/api/segments', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+    //   .then(r => r.json()).then(console.log);
+
+    console.log('Save segment payload:', payload);
+    alert('Segment saved (console has payload)');
+    closeModal();
   };
 
   return (
